@@ -1,0 +1,17 @@
+
+hello {{var1}} et {{var2}}  
+{% for doctor in listdoctors %}
+    <p>Nom: {{doctor.first_name}} </p>
+    <p>Prénom: {{doctor.last_name}} </p>
+    <p>Licence Number: {{doctor.license_number}} </p>
+    <p>Specialités:
+       <ul>   
+       {% for s in doctor.specialities.all %}
+       <li> {{s.name}}</li> 
+       
+        {% empty %}
+            <p>Aucune spécialité associée.</p>
+        {% endfor %} 
+    </ul></p>
+    <hr>
+{% endfor %}    

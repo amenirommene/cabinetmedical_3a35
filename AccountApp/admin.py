@@ -17,9 +17,10 @@ class CustomUserAdmin(UserAdmin):
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
     search_fields = ('first_name', 'last_name')
+    list_display = ('id','last_name', 'first_name', 'license_number', 'phone')
     fieldsets = ('Informations', {
                 "fields": (
-                    'username','first_name', 'last_name', 'email', 'license_number'
+                    'username','first_name', 'last_name', 'email', 'license_number','specialities'
                 )
             }),
 @admin.register(Patient)

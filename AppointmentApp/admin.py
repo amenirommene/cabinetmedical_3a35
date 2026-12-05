@@ -31,6 +31,7 @@ def cancel_appointments(self, request, queryset):
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):
     list_display = (
+        "reason",
         "appointment_date", "doctor__first_name", "patient",
         "status", "duration_minutes", 
        # "doctor_confirmed_minutes_today",

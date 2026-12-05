@@ -1,0 +1,7 @@
+
+{% for patient in listpatients %}
+    <p>Nom: {{patient.first_name}} </p>
+    <p>Prénom: {{patient.last_name}} </p>
+    <p>Date de naissance: {{patient.national_id}} </p>
+    <hr>
+{% endfor %}    
