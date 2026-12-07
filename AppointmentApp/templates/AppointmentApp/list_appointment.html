@@ -1,0 +1,3 @@
+{% for appointment in listappointments %}
+    <p>{{ appointment.doctor.first_name }} - {{ appointment.patient.first_name }} - {{ appointment.appointment_date }} {{ appointment.reason }}</p>
+{% endfor %}
