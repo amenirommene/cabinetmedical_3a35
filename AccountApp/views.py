@@ -22,6 +22,14 @@ def details_doctor(request,doctor_id):
     
     return render(request,"AccountApp/doctors/details_doctor.html", {"doctor":doctor})
 
+def home(request):
+    return render(request, "AccountApp/home.html")
+
+def register(request):
+    if request.method == 'POST':
+        # Handle form submission and user creation logic here
+        pass
+    return render(request, 'AccountApp/register.html')
 #=============================Class Based Generic views============================================
     
 class ListDoctorsListView(ListView):

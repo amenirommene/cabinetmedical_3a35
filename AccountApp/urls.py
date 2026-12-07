@@ -1,6 +1,13 @@
 from django.urls import path, include
+from django.contrib.auth.views import LoginView, LogoutView
 from . import views
 urlpatterns = [
+    path('login/',LoginView.as_view(template_name='AccountApp/login.html'),
+        name='login'
+    ),
+    path('home/',views.home, name='home'),
+    path('logout/',LogoutView.as_view(next_page='login'),name='logout'),
+    path('register/',views.register, name='register'),
     path('bonjour/', views.bonjour,name="bonjour_route"),
     path('bonjour/<str:classe>', views.bonjour3a,name="bonjour3a_route"),
     path('doctors/', views.list_doctors, name="list_doctors"),
